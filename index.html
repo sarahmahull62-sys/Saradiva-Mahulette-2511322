@@ -1,0 +1,115 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Sistem Monitoring Suhu Ruangan</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- A. HEADER -->
+  <header class="header">
+    <div class="header-text">
+      <h1>Sistem Monitoring Suhu Ruangan</h1>
+      <p>Real-Time Temperature and Humidity Monitoring</p>
+    </div>
+    <div class="header-actions">
+      <div id="koneksi" class="koneksi menghubungkan">
+        <span class="titik"></span>
+        <span id="koneksiTeks">Menghubungkan...</span>
+      </div>
+      <button id="btnRefresh" class="btn-refresh" type="button">
+        <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a9 9 0 1 1-3-6.7"/><path d="M21 3v6h-6"/></svg>
+        Refresh Data
+      </button>
+    </div>
+  </header>
+
+  <main class="container">
+
+    <!-- Pesan error / data kosong -->
+    <div id="pesan" class="pesan" hidden></div>
+
+    <!-- B. KARTU INFORMASI UTAMA -->
+    <section class="kartu-grid">
+      <article class="kartu">
+        <div class="ikon ikon-suhu">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 14.8V4a2 2 0 0 0-4 0v10.8a4 4 0 1 0 4 0z"/></svg>
+        </div>
+        <div>
+          <p class="kartu-label">Suhu Ruangan</p>
+          <p class="kartu-nilai"><span id="nilaiSuhu">--</span><small>°C</small></p>
+        </div>
+      </article>
+
+      <article class="kartu">
+        <div class="ikon ikon-lembab">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 2.7C12 2.7 5 10 5 14.5a7 7 0 0 0 14 0C19 10 12 2.7 12 2.7z"/></svg>
+        </div>
+        <div>
+          <p class="kartu-label">Kelembapan Udara</p>
+          <p class="kartu-nilai"><span id="nilaiLembab">--</span><small>%</small></p>
+        </div>
+      </article>
+
+      <!-- C. INDIKATOR STATUS -->
+      <article id="kartuStatus" class="kartu kartu-status netral">
+        <div class="ikon ikon-status">
+          <svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3l9 16H3z"/><path d="M12 10v4"/><path d="M12 17h.01"/></svg>
+        </div>
+        <div>
+          <p class="kartu-label">Status Kondisi Ruangan</p>
+          <p id="nilaiStatus" class="kartu-status-teks">Menunggu data</p>
+        </div>
+      </article>
+    </section>
+
+    <p id="waktuUpdate" class="waktu-update">Belum ada pembaruan.</p>
+
+    <!-- D. GRAFIK -->
+    <section class="grafik-grid">
+      <article class="panel">
+        <h2>Grafik Riwayat Suhu</h2>
+        <div class="grafik-box"><canvas id="grafikSuhu"></canvas></div>
+      </article>
+      <article class="panel">
+        <h2>Grafik Riwayat Kelembapan</h2>
+        <div class="grafik-box"><canvas id="grafikLembab"></canvas></div>
+      </article>
+    </section>
+
+    <!-- E. TABEL RIWAYAT -->
+    <section class="panel">
+      <h2>Tabel Riwayat Sensor</h2>
+      <div class="tabel-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>No</th>
+              <th>Suhu (°C)</th>
+              <th>Kelembapan (%)</th>
+              <th>Status Alarm</th>
+              <th>Waktu Pencatatan</th>
+            </tr>
+          </thead>
+          <tbody id="isiTabel">
+            <tr><td colspan="5" class="tabel-info">Memuat data...</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <p>Proyek UAS Algoritma dan Pemrograman · ESP32, DHT22, Blynk, dan Supabase</p>
+  </footer>
+
+  <!-- Library: Supabase Client dan Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.js"></script>
+  <!-- Kode utama -->
+  <script src="script.js"></script>
+</body>
+</html>
